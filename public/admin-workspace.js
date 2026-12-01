@@ -1,3 +1,17 @@
+export const staffLoginCopy = {
+  staffLogin: ['Staff sign in', 'Connexion du personnel'],
+  staffPrivateAccess: ['Private access', 'Accès privé'],
+  staffPrivateAccessHelp: ['The Casino Habibi back office for authorized staff.', 'L’espace d’administration Casino Habibi réservé au personnel autorisé.'],
+  staffLoginHelp: ['Sign in with your staff account.', 'Connectez-vous avec votre compte du personnel.'],
+  staffLoginIdentifier: ['Username or email', 'Nom d’utilisateur ou courriel'],
+  staffPassword: ['Password', 'Mot de passe'],
+  showPassword: ['Show password', 'Afficher le mot de passe'],
+  hidePassword: ['Hide password', 'Masquer le mot de passe'],
+  mfaCode: ['Authenticator code', 'Code de l’authentificateur'],
+  mfaLoginHint: ['Enter the six-digit code if you use two-step verification.', 'Entrez le code à six chiffres si vous utilisez la vérification en deux étapes.'],
+  staffSignIn: ['Sign in', 'Se connecter']
+};
+
 export const adminWorkspaceCopy = {
   navOperations: ['Operations', 'Opérations'],
   navPublishing: ['Games & publishing', 'Jeux et contenu'],

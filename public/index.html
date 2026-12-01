@@ -126,11 +126,37 @@
   <div id="site-help-content"><p role="status" data-copy="loading"></p></div>
 </main>
 <main id="admin" class="shell admin" tabindex="-1" hidden>
-  <section id="staff-login"><div class="login-identity"><span class="admin-emblem" aria-hidden="true">✦</span><strong>Casino Habibi</strong></div><h1 data-copy="staffLogin"></h1><p data-copy="staffLoginHelp"></p>
-  <form id="staff-login-form"><label><span data-copy="staffLoginIdentifier"></span><input name="identifier" type="text" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username"></label>
-  <div class="password-field"><label for="staff-login-password" data-copy="staffPassword"></label><div class="password-control"><input id="staff-login-password" name="password" type="password" maxlength="128" required autocomplete="current-password"><button type="button" class="ghost password-toggle" data-staff-password-toggle aria-label="Show password" aria-pressed="false" data-copy="showPassword"></button></div></div>
-  <label><span data-copy="mfaCode"></span><input name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code"><small data-copy="mfaLoginHint"></small></label>
-  <button type="submit" data-copy="staffSignIn"></button></form><p role="status" id="staff-login-status"></p></section>
+  <section id="staff-login" aria-labelledby="staff-login-title">
+    <div class="staff-login-art">
+      <p class="staff-login-headline" data-copy="staffPrivateAccess"></p>
+      <p data-copy="staffPrivateAccessHelp"></p>
+    </div>
+    <div class="staff-login-panel">
+      <h1 id="staff-login-title" data-copy="staffLogin"></h1>
+      <p data-copy="staffLoginHelp"></p>
+      <form id="staff-login-form" method="post">
+        <label>
+          <span data-copy="staffLoginIdentifier"></span>
+          <input name="identifier" type="text" required maxlength="254" autocapitalize="none" spellcheck="false" autocomplete="username">
+        </label>
+        <div class="password-field">
+          <label for="staff-login-password" data-copy="staffPassword"></label>
+          <div class="password-control">
+            <input id="staff-login-password" name="password" type="password" maxlength="128" required autocomplete="current-password">
+            <button type="button" class="ghost password-toggle" data-staff-password-toggle aria-label="Show password" aria-pressed="false" data-copy="showPassword"></button>
+          </div>
+        </div>
+        <details class="staff-login-mfa">
+          <summary data-copy="mfaCode"></summary>
+          <label class="admin-visually-hidden" for="staff-login-code" data-copy="mfaCode"></label>
+          <input id="staff-login-code" name="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" aria-describedby="staff-login-mfa-hint">
+          <small id="staff-login-mfa-hint" data-copy="mfaLoginHint"></small>
+        </details>
+        <button type="submit" data-copy="staffSignIn"></button>
+        <p role="status" id="staff-login-status"></p>
+      </form>
+    </div>
+  </section>
   <div id="admin-tools" hidden>
     <h1 class="admin-visually-hidden" data-copy="adminWorkspace"></h1>
     <div class="admin-layout">

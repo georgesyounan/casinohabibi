@@ -165,7 +165,10 @@ test('staff usernames open the same staff account within their assigned brand', 
   assert.deepEqual((await staff('admin/session')).data, original);
   assert.equal((await staff('admin/login', { ...alias, password: 'incorrect-password' })).status, 401);
   const page = await (await fetch(base + '/admin?lang=fr')).text();
-  assert.match(page, /Nom d’utilisateur ou courriel<\/span><input name="identifier" type="text"/);
+  assert.match(page, /Nom d’utilisateur ou courriel<\/span>\s*<input name="identifier" type="text"/);
+  assert.match(page, /id="staff-login-form" method="post"/);
+  assert.match(page, /class="staff-login-headline" data-copy="staffPrivateAccess">Accès privé<\/p>/);
+  assert.match(page, /id="admin-view-lobby" href="\/casinohabibi\/\?lang=fr" data-copy="adminViewLobby">Voir le hall<\/a>/);
   const helper = { email: 'operator@example.test', password: 'operator-test-password', username: 'Equipe', role: 'operator_support' };
   assert.equal((await staff('admin/staff', helper)).status, 200);
   const operator = client(base);

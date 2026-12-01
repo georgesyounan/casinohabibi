@@ -152,11 +152,14 @@
 .admin-readiness > div { align-content: start; }
 .admin-readiness strong { font-size: .9rem; }
 #admin #staff-login { max-width: 440px; margin: clamp(2rem,8vh,7rem) auto; background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: clamp(1.25rem,4vw,2.25rem); box-shadow: 0 4px 25px #152f2d0b; }
-#staff-login .login-identity { display: flex; gap: .6rem; align-items: center; margin-bottom: 1.5rem; font-size: 1.05rem; letter-spacing: -.04em; }
-#staff-login .login-identity .admin-emblem { width: 32px; height: 32px; font-size: 23px; }
+#staff-login .staff-login-art { display: none; }
 #admin #staff-login h1 { font-size: 1.6rem; }
-#staff-login > p { margin: .5rem 0 1.25rem; }
+#staff-login .staff-login-panel > p { margin: .5rem 0 1.25rem; }
 #staff-login [role=status]:empty { display: none; }
+#staff-login-status { margin: 0; font-size: .875rem; }
+#staff-login .staff-login-mfa summary { cursor: pointer; font-size: .84rem; font-weight: 600; }
+#staff-login .staff-login-mfa input { margin-block: .5rem .3rem; }
+#staff-login .staff-login-mfa small { display: block; color: var(--muted); }
 #staff-login-form > button { width: 100%; min-height: 44px; }
 #admin #admin-directory { padding: 0; width: min(92vw,560px); max-height: min(78vh,660px); border: 1px solid #c5d3ca; border-radius: 15px; background: #fff; color: var(--text); box-shadow: 0 24px 90px #102e2940; }
 #admin-directory[open] { display: flex; flex-direction: column; overflow: hidden; }

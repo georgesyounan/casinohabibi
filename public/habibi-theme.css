@@ -139,6 +139,149 @@ body.admin-route[data-lobby-brand="habibi"] #admin :is(.jump-search,.desk-direct
 body.admin-route[data-lobby-brand="habibi"] #admin .desk-create summary { color: var(--dark); }
 body.admin-route[data-lobby-brand="habibi"] #admin :is(.form-error,#staff-login-status:not(:empty)) { color: #ffc4bb; }
 body.admin-route[data-lobby-brand="habibi"] #admin-directory::backdrop { background: #050f20cc; }
+
+body.admin-route[data-lobby-brand="habibi"]:has(#staff-login:not([hidden])) {
+  background: radial-gradient(ellipse at 18% 0%, #173468, transparent 48%), #091428;
+}
+body.admin-route[data-lobby-brand="habibi"]:has(#staff-login:not([hidden])) > header {
+  position: static;
+  background: transparent;
+}
+body.admin-route[data-lobby-brand="habibi"] > header .bar {
+  width: min(1100px, calc(100% - 3rem));
+  min-height: 82px;
+  padding-inline: 0;
+}
+body.admin-route[data-lobby-brand="habibi"] > header .home-tools { display: none; }
+body.admin-route[data-lobby-brand="habibi"] > header #admin-view-lobby {
+  font-size: .86rem;
+  text-underline-offset: .2em;
+}
+body.admin-route[data-lobby-brand="habibi"] > header #admin-view-lobby:hover { text-decoration: underline; }
+
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, .92fr);
+  width: min(1100px, calc(100% - 3rem));
+  max-width: none;
+  margin: clamp(1rem, 7vh, 4.5rem) auto 2rem;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #3d577d;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 26px 64px #040a1899;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-art {
+  display: block;
+  padding: clamp(2rem, 5.2vw, 4rem);
+  background: linear-gradient(180deg, #0e204b 8%, #0c1b3e 34%, transparent 80%),
+    #0e204b url('campaign-casino.webp') 77% bottom / auto 64% no-repeat;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-art p {
+  max-width: 25ch;
+  margin: 0;
+  color: #d6e4ff;
+  font-size: clamp(.95rem, 1.4vw, 1.12rem);
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-art .staff-login-headline {
+  max-width: 10ch;
+  margin: 0 0 .65rem;
+  color: #fff;
+  font-size: clamp(2.65rem, 5.25vw, 4.4rem);
+  font-weight: 720;
+  line-height: .98;
+  letter-spacing: -.064em;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-panel {
+  min-width: 0;
+  padding: clamp(2rem, 5.2vw, 4rem);
+  color-scheme: light;
+  --text: #132342;
+  --muted: #485d7c;
+  --green: #1242dc;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login h1 {
+  font-size: clamp(1.65rem, 3vw, 2.3rem);
+  line-height: 1.09;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-panel > p { margin: .65rem 0 1.55rem; }
+body.admin-route[data-lobby-brand="habibi"] #staff-login-form {
+  max-width: none;
+  margin: 0;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login label {
+  color: #223c60;
+  font-weight: 650;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login input {
+  min-height: 48px;
+  border-color: #adbfde;
+  background: #f4f7fd;
+  color: #132342;
+  font-size: 1rem;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login .password-control input {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login .password-toggle {
+  max-width: 48%;
+  padding-inline: .65rem;
+  border-inline-start: 0;
+  border-color: #adbfde;
+  background: #e9effb;
+  color: #254579;
+  font-size: .74rem;
+}
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login :focus-visible { outline-color: #1242dc; }
+body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-mfa summary {
+  width: fit-content;
+  color: #284e8d;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login-form > button {
+  min-height: 49px;
+  border-radius: 9px;
+  background: #1242dc;
+  color: #fff;
+  font-size: 1rem;
+}
+body.admin-route[data-lobby-brand="habibi"] #staff-login-form > button:not(:disabled):hover { background: #1037bd; }
+body.admin-route[data-lobby-brand="habibi"] #admin #staff-login-status:not(:empty) {
+  padding: .65rem .8rem;
+  border-radius: 8px;
+  background: #fff1f1;
+  color: #8e2233;
+}
+@media (max-width: 720px) {
+  body.admin-route[data-lobby-brand="habibi"] > header .bar {
+    width: calc(100% - 2rem);
+    min-height: 66px;
+  }
+  body.admin-route[data-lobby-brand="habibi"] #admin #staff-login {
+    grid-template-columns: 1fr;
+    width: calc(100% - 2rem);
+    margin-top: .5rem;
+    border-radius: 18px;
+  }
+  body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-art {
+    min-height: 134px;
+    padding: 1.3rem;
+    background: linear-gradient(90deg, #0e204b 0%, #0e204bed 40%, #0e204b21 100%),
+      #0e204b url('campaign-casino.webp') right center / auto 100% no-repeat;
+  }
+  body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-art .staff-login-headline {
+    max-width: none;
+    font-size: 2.45rem;
+  }
+  body.admin-route[data-lobby-brand="habibi"] #staff-login .staff-login-panel { padding: 1.3rem; }
+}
+@media (max-width: 390px) {
+  body.admin-route[data-lobby-brand="habibi"] > header #admin-view-lobby {
+    max-width: 8.5ch;
+    line-height: 1.2;
+  }
+}
 @media (max-width:620px) {
   body.player-home[data-lobby-brand="habibi"] .spotlight-shade { background: linear-gradient(90deg,transparent 12%,#15253d 36%); }
   body[data-lobby-brand="habibi"] #dialog.habibi-auth[open] {grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;width:min(440px,calc(100% - 16px));max-height:calc(100dvh - 16px);border-radius:14px}
