@@ -27,7 +27,7 @@ import {createGrowthAdmin} from './growth-admin.js';
 import { createDiscoveryAdmin } from './discovery-admin.js';
 import { accountBreakCopy, createBreakControls, showBreakPeriod } from './account-break.js';
 import { playerAccessCopy, createPlayerAccessUi } from './player-access.js';
-import { adminWorkspaceCopy, createAdminWorkspace } from './admin-workspace.js';
+import { adminWorkspaceCopy, createAdminWorkspace, staffLoginCopy } from './admin-workspace.js';
 
 const appBasePath = document.documentElement.dataset.appBasePath;
 const appPath = (path) => appBasePath + path;
@@ -77,6 +77,7 @@ const copy = {
   ...websiteContentCopy,
   ...followupCopy,
   ...adminWorkspaceCopy,
+  ...staffLoginCopy,
   ...lobbyCopy,
   homeSafetyIntro: ['Manage your play time, set a demo wager limit or take a break.', 'Gérez votre temps de jeu, fixez une limite de mises fictives ou prenez une pause.'],
 
@@ -239,20 +240,17 @@ const copy = {
   loadConfig: ['Load draft', 'Charger le brouillon'],
   saveDraft: ['Save draft', 'Enregistrer le brouillon'], publishConfig: ['Publish version', 'Publier la version'],
   draftSaved: ['Draft saved.', 'Brouillon enregistré.'], configPublished: ['Configuration published.', 'Configuration publiée.'],
-  staffLogin: ['Staff sign in', 'Connexion du personnel'],
-  staffLoginHelp: ['Sign in with your staff account.', 'Connectez-vous avec votre compte du personnel.'],
-  staffLoginIdentifier: ['Username or email', 'Nom d’utilisateur ou courriel'],
   staffOptionalUsername: ['Username (optional)', 'Nom d’utilisateur (facultatif)'],
   staffUsernameTaken: ['This username is already in use.', 'Ce nom d’utilisateur est déjà utilisé.'],
-  staffEmail: ['Staff email', 'Courriel du membre du personnel'], staffPassword: ['Password', 'Mot de passe'],
+  staffEmail: ['Staff email', 'Courriel du membre du personnel'],
   staffChangePasswordTitle: ['Change my password', 'Changer mon mot de passe'],
   staffChangePasswordHelp: ['Enter your current password and choose a new one. Other staff sessions will be signed out.', 'Saisissez votre mot de passe actuel et choisissez-en un nouveau. Les autres sessions du personnel seront fermées.'],
   staffNewPassword: ['New password (12 characters minimum)', 'Nouveau mot de passe (au moins 12 caractères)'],
   staffConfirmPassword: ['Confirm new password', 'Confirmer le nouveau mot de passe'],
   staffChangePasswordSave: ['Save my new password', 'Enregistrer mon nouveau mot de passe'],
   staffPasswordChanged: ['Password updated. Other staff sessions have been signed out.', 'Mot de passe modifié. Les autres sessions du personnel ont été fermées.'],
-  showPassword: ['Show password', 'Afficher le mot de passe'], hidePassword: ['Hide password', 'Masquer le mot de passe'],
-  staffSignIn: ['Sign in', 'Se connecter'], staffSigningIn: ['Signing in…', 'Connexion…'], staffSignOut: ['Sign out', 'Se déconnecter'],
+
+  staffSigningIn: ['Signing in…', 'Connexion…'], staffSignOut: ['Sign out', 'Se déconnecter'],
   staffManagement: ['Staff access', 'Accès du personnel'], temporaryPassword: ['Initial password for a new account (12 characters minimum); leave blank for an existing account', 'Mot de passe initial pour un nouveau compte (au moins 12 caractères); laissez vide pour un compte existant'],
   staffRole: ['Role', 'Rôle'], staffCreate: ['Add staff member', 'Ajouter un membre du personnel'], staffDisable: ['Disable', 'Désactiver'], staffAccountsHeading: ['Staff accounts', 'Comptes du personnel'],
   roleAdminHelp: ['Full access to staff, casino settings, provider tools, support and audit history.', 'Accès complet au personnel, aux paramètres du casino, aux outils des fournisseurs, au soutien et à l’historique d’audit.'], roleContentHelp: ['Edit website content and catalogue drafts. Assign publishing rights for this brand below.', 'Modifier le contenu du site et les brouillons du catalogue. Attribuez les droits de publication de cette marque ci-dessous.'], roleProviderHelp: ['Manage provider records, stored credentials and catalog previews.', 'Gérer les dossiers des fournisseurs, les identifiants enregistrés et les aperçus du catalogue.'], roleSupportHelp: ['Manage player support requests, assignments, private notes and replies.', 'Gérer les demandes de soutien, les attributions, les notes internes et les réponses.'],
@@ -277,9 +275,8 @@ const copy = {
   mfaStartHelp: ['Set up an authenticator app to add a code to staff sign-in.', 'Configurez une application d’authentification pour ajouter un code à la connexion.'],
   mfaActiveHelp: ['Two-step verification is active. To turn it off, enter the current code from your authenticator app.', 'La vérification en deux étapes est activée. Pour la désactiver, saisissez le code actuel de votre application.'],
   mfaHelp: ['Add this account to an authenticator app with the secret or copied setup link below, then enter its six-digit code to enable two-step verification.', 'Ajoutez ce compte à une application d’authentification avec le secret ou le lien copié ci-dessous, puis saisissez le code à six chiffres pour activer la vérification en deux étapes.'],
-  mfaSetup: ['Set up authenticator', 'Configurer l’authentificateur'], mfaCode: ['Authenticator code', 'Code de l’authentificateur'],
+  mfaSetup: ['Set up authenticator', 'Configurer l’authentificateur'],
   mfaCopySetup: ['Copy authenticator setup link', 'Copier le lien de configuration de l’authentificateur'], mfaSetupCopied: ['Setup link copied.', 'Lien de configuration copié.'], mfaCopyFailed: ['Could not copy the setup link. Select and copy it from the text above.', 'Impossible de copier le lien. Sélectionnez-le et copiez-le à partir du texte ci-dessus.'],
-  mfaLoginHint: ['Leave blank unless two-step verification is already enabled for this account.', 'Laissez ce champ vide si la vérification en deux étapes n’est pas déjà activée pour ce compte.'],
   mfaEnable: ['Enable two-step verification', 'Activer la vérification en deux étapes'], mfaDisable: ['Disable two-step verification', 'Désactiver la vérification en deux étapes'],
   mfaEnabled: ['Two-step verification enabled.', 'Vérification en deux étapes activée.'], mfaDisabled: ['Two-step verification disabled.', 'Vérification en deux étapes désactivée.'],
   mfaConfirmDisable: ['Disable two-step verification for this account? Sign-in will no longer require an authenticator code.', 'Désactiver la vérification en deux étapes pour ce compte ? L’ouverture de session ne demandera plus de code d’authentification.'],
@@ -998,8 +995,10 @@ let passwordFieldCounter = 0;
 function togglePassword(input, button) {
   const showing = input.type === 'password';
   input.type = showing ? 'text' : 'password';
-  button.textContent = t(showing ? 'hidePassword' : 'showPassword');
-  button.setAttribute('aria-label', t(showing ? 'hidePassword' : 'showPassword'));
+  const label = showing ? 'hidePassword' : 'showPassword';
+  if ('copy' in button.dataset) button.dataset.copy = label;
+  button.textContent = t(label);
+  button.setAttribute('aria-label', t(label));
   button.setAttribute('aria-pressed', String(showing));
 }
 
@@ -2276,6 +2275,7 @@ function render() {
   updateTenantPreview();
   renderFeaturedGameEditor();
   $('#skip-link').href = isAdminPage ? '#admin' : publicWebsite.isHelp ? '#site-public-help' : comingSoonUi.isDetail ? '#coming-soon-detail' : '#lobby';
+  if (isAdminPage) $('#admin-view-lobby').href = appPath('/?lang=' + (language ? 'fr' : 'en'));
   for (const node of document.querySelectorAll('[data-copy]')) node.textContent = t(node.dataset.copy);
   if (languageChanged) { adminWorkspace.syncPicker(); websiteEditor.translate(); }
   updateStaffRoleHelp();
@@ -3386,6 +3386,9 @@ $('#staff-login-form').addEventListener('submit', async (event) => {
 });
 document.querySelector('[data-staff-password-toggle]').addEventListener('click', (event) => {
   togglePassword($('#staff-login-password'), event.currentTarget);
+});
+$('#staff-login-code').addEventListener('invalid', (event) => {
+  event.currentTarget.closest('details').open = true;
 });
 $('#staff-password-form').addEventListener('submit', async (event) => {
   event.preventDefault();
